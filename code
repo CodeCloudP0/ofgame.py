@@ -1,0 +1,91 @@
+import random
+
+
+# Characters stats
+char_name = input("Choose a name for your avatar.")
+
+player = {
+    "name": char_name,
+    "hp": 50,
+    "attack": (10, 15),
+    "heal_amount": (10, 13),
+}
+
+enemy = {
+    "name": "Goblin",
+    "hp": 45,
+    "attack": (4, 7), 
+}
+
+# Helpers
+
+# Attack
+def deal_damage(attacker, defender):
+  dmg = random.randint(*attacker["attack"]) # Choose a random damage from range of atacker
+  defender["hp"] -= dmg # Subtract damage from hp of receiver
+  print(f"{attacker["name"]} hits {defender["name"]} for {dmg} !")
+  return dmg
+
+# Healing
+def heal(character):
+  heal = random.randint(*character["heal_amount"])
+  character["hp"] += heal
+  print(f"{character["name"]} heals for {heal} hp ! ")
+  return heal
+
+# HP status
+def show_status():
+  print(f"\n{player["name"]} HP: {player["hp"]} | {enemy["name"]} HP: {enemy["hp"]}") 
+
+# Game Loop
+turn = 1
+print("⚔️ Battle Start!")
+
+while player["hp"] > 0 and enemy["hp"] > 0:
+    print(f"\n-----Turn {turn} ----")
+    show_status()
+
+    # Player turn
+    print("\nChoose action:")
+    print("1) Attack")
+    print("2) Heal")
+    
+    choice = input("> ")
+    # Chose Attack
+    if choice == "1":
+        deal_damage(player, enemy)
+    # ChoseHealing
+    elif choice == "2":
+        heal(player)
+    else:
+        print("Invalid input --- you lose your turn.")
+
+    # Check if enemy is defeated
+    if enemy["hp"] <= 0:
+        print(f'\n💥 {enemy["name"]} is defeated!')
+        break
+
+    # Enemy turn
+    enemy_action = random.choice(["attack", "attack", "attack", "heal"])  # Mostly attacks
+
+    if enemy_action == "attack":
+        deal_damage(enemy, player)
+    else:
+        heal_amount = random.randint(3, 6)
+        enemy["hp"] += heal_amount
+        print(f"{enemy["name"]} ragains {heal_amount} HP !")
+
+    # Check if player is defeated
+    if player["hp"] <= 0:
+        print(f'\n☠️ {player["name"]} has fallen...')
+        break
+
+    turn += 1
+
+# ---- Results ------
+print("\n🏁 Battle Over")
+
+if player["hp"] > 0:
+  print("🎉 You win!")
+else:
+  print("💀 You lost...")
